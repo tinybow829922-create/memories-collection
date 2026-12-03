@@ -1,0 +1,4760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>The Story of Us — TinYBow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --paper: #fbf7ee;
+    --ink: #453b34;
+    --muted: #867568;
+    --rose: #976b68;
+    --line: #dfd3c2;
+    --cover: #76564d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #eee7db,
+        #c9beb0
+    );
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==================================
+   MOBILE ROTATION INTRO
+================================== */
+
+.rotate-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: radial-gradient(
+        ellipse at 50% 30%,
+        #fffaf0,
+        #e4d6c5
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .6s ease,
+        visibility .6s ease;
+}
+
+.rotate-screen.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rotate-brand {
+    position: absolute;
+    top: max(35px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.rotate-brand small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 7px;
+}
+
+.rotate-animation {
+    width: 260px;
+    height: 220px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+}
+
+.phone {
+    width: 95px;
+    height: 170px;
+
+    background: #76564d;
+    border: 2px solid #5d443b;
+    border-radius: 17px;
+
+    padding: 7px;
+    position: relative;
+
+    box-shadow:
+        0 15px 35px #66432b25,
+        inset 0 0 0 2px #a58b7b;
+
+    animation: rotatePhone 4s
+        cubic-bezier(.4,0,.2,1)
+        infinite;
+}
+
+.phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 11px;
+    background: #f5e9d8;
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+}
+
+.phone-camera {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 6px;
+    background: #76564d;
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.mini-book {
+    width: 140px;
+    height: 66px;
+    position: absolute;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border: 3px solid #ac8c7a;
+    border-radius: 3px;
+
+    box-shadow: 0 5px 10px #65463525;
+
+    animation: miniBookRotate 4s
+        cubic-bezier(.4,0,.2,1)
+        infinite;
+}
+
+.mini-page {
+    background: #fff9ed;
+    padding: 9px 7px;
+}
+
+.mini-page:first-child {
+    border-right: 1px solid #c6b09a;
+    box-shadow: inset -4px 0 6px #76604b17;
+}
+
+.mini-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    color: #76564d;
+}
+
+.mini-line {
+    width: 90%;
+    height: 2px;
+    margin-top: 5px;
+    background: #c3b3a1;
+}
+
+.mini-line:last-child {
+    width: 60%;
+}
+
+.mini-picture {
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(
+            180deg,
+            #9dafa5 0%,
+            #c9b09c 50%,
+            #6b7663 100%
+        );
+}
+
+@keyframes rotatePhone {
+
+    0%, 20% {
+        transform: rotate(0deg);
+    }
+
+    45%, 80% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+@keyframes miniBookRotate {
+
+    0%, 20% {
+        transform: rotate(0deg) scale(.48);
+    }
+
+    45%, 80% {
+        transform: rotate(-90deg) scale(1);
+    }
+
+    100% {
+        transform: rotate(0deg) scale(.48);
+    }
+
+}
+
+.rotate-circle {
+    position: absolute;
+    width: 205px;
+    height: 205px;
+
+    border: 1px dashed #bda48c;
+    border-radius: 50%;
+
+    animation: circleRotate 14s
+        linear infinite;
+}
+
+.rotate-circle::after {
+    content: "➤";
+    position: absolute;
+    top: 18px;
+    right: 15px;
+    color: var(--rose);
+    font-size: 19px;
+    transform: rotate(40deg);
+}
+
+@keyframes circleRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rotate-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px,9vw,46px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.rotate-screen h1 em {
+    display: block;
+    color: var(--rose);
+    font-weight: 400;
+}
+
+.rotate-description {
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 290px;
+    color: var(--muted);
+    margin: 17px auto;
+}
+
+.rotate-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #96786a;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.waiting-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rose);
+    animation: waiting 1.5s infinite;
+}
+
+@keyframes waiting {
+    50% {
+        opacity: .3;
+        transform: scale(.75);
+    }
+}
+
+.portrait-continue {
+    border: none;
+    border-bottom: 1px solid #b9a18c;
+    padding: 5px 0;
+    background: transparent;
+    color: #92786b;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+.rotate-footer {
+    position: absolute;
+    bottom: max(25px,env(safe-area-inset-bottom));
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9b8877;
+    text-transform: uppercase;
+}
+
+/* ==================================
+   MAIN APPLICATION
+================================== */
+
+.app {
+    width: min(100%,1300px);
+    height: 100vh;
+    height: 100dvh;
+    margin: auto;
+
+    padding: 18px 35px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 5px 0 20px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    letter-spacing: -1px;
+}
+
+.brand small {
+    display: block;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 7px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.edition {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.music {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #af9b86;
+    border-radius: 50%;
+    background: #ffffff40;
+    font-size: 17px;
+}
+
+/* ==================================
+   BOOK STRUCTURE
+================================== */
+
+main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+}
+
+.book {
+    width: min(100%,1060px);
+    height: 100%;
+    max-height: 720px;
+
+    position: relative;
+    background: var(--paper);
+
+    border: 6px solid #8c6d61;
+    border-radius: 5px 12px 12px 5px;
+
+    box-shadow:
+        0 30px 65px #54433535,
+        0 5px 10px #54433525,
+        5px 5px 0 #e8dbca,
+        8px 8px 0 #b49a88;
+
+    perspective: 2400px;
+    isolation: isolate;
+}
+
+.bookmark {
+    position: absolute;
+    top: -6px;
+    right: 28px;
+    width: 20px;
+    height: 55px;
+    z-index: 30;
+
+    background: #9b6560;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        50% 82%,
+        0 100%
+    );
+
+    pointer-events: none;
+}
+
+.spread {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    border-radius: 2px 6px 6px 2px;
+    background: var(--paper);
+}
+
+.spread.active {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.paper {
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+
+    padding: clamp(22px,4vw,55px);
+
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        #fffdf7,
+        #f3ecdf
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: safe center;
+    gap: 16px;
+
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.paper > * {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .045;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.spread.active::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 34px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #55433212 40%,
+        #55433235 50%,
+        #55433210 60%,
+        transparent
+    );
+
+    pointer-events: none;
+    z-index: 5;
+}
+
+.cover.active::after,
+.ending.active::after {
+    display: none;
+}
+
+/* ==================================
+   REALISTIC DOUBLE-SIDED PAGE FLIP
+================================== */
+
+.flip-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    perspective: 2400px;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+.flip-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.flip-leaf.forward {
+    left: 50%;
+    transform-origin: left center;
+}
+
+.flip-leaf.backward {
+    left: 0;
+    transform-origin: right center;
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--paper);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-face.back {
+    transform: rotateY(180deg);
+}
+
+.flip-still {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    overflow: hidden;
+    background: var(--paper);
+}
+
+.flip-copy {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100% !important;
+    animation: none !important;
+    pointer-events: none !important;
+}
+
+.flip-copy * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.flip-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #513d2933,
+        transparent 25%,
+        #fff8e825 65%,
+        #513d2922
+    );
+}
+
+/* ==================================
+   TYPOGRAPHY
+================================== */
+
+.chapter {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+h1,h2,h3 {
+    font-family: 'Playfair Display',Georgia,serif;
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+h1 {
+    font-size: clamp(45px,6vw,85px);
+    letter-spacing: -3px;
+}
+
+h2 {
+    font-size: clamp(32px,4vw,57px);
+    letter-spacing: -1.3px;
+}
+
+h3 {
+    font-size: 25px;
+}
+
+em {
+    color: var(--rose);
+    font-weight: 400;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.handwriting {
+    font-family: 'Caveat',cursive;
+    font-size: 27px;
+    line-height: 1.2;
+    color: var(--rose);
+}
+
+.rule {
+    width: 45px;
+    height: 1px;
+    background: #b6a18a;
+}
+
+.btn {
+    min-height: 44px;
+    padding: 12px 23px;
+    background: var(--cover);
+    border: 1px solid var(--cover);
+    color: #fff9ef;
+    border-radius: 4px;
+    font-size: 11px;
+    letter-spacing: .5px;
+    flex-shrink: 0;
+}
+
+.btn:hover {
+    background: #5b4037;
+}
+
+.outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: #b8a18a;
+}
+
+.outline:hover {
+    background: #eee4d7;
+}
+
+.page-label {
+    position: absolute;
+    bottom: 12px;
+    right: 22px;
+    font-family: 'Caveat',cursive;
+    font-size: 18px;
+    color: #a08c7b;
+}
+
+/* COVER */
+
+.cover-copy {
+    align-items: center;
+    text-align: center;
+    background: #f8f1e5;
+}
+
+.cover-copy h1 em {
+    display: block;
+}
+
+.cover-copy p {
+    max-width: 310px;
+}
+
+.cover-image,
+.ending-photo {
+    height: 100%;
+    min-height: 0;
+    padding: 20px;
+    background: #dfd0bf;
+    overflow: hidden;
+}
+
+.cover-image img,
+.ending-photo img {
+    height: 100%;
+}
+
+.names {
+    font-family: 'Caveat',cursive;
+    font-size: 36px;
+    color: var(--rose);
+}
+
+.established {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* ==================================
+   POLAROID PHOTOGRAPHS
+================================== */
+
+.photo {
+    position: relative;
+    padding: 9px 9px 18px;
+    background: #fffdf8;
+    border: 1px solid #ded4c6;
+    box-shadow: 0 8px 20px #5b46351a;
+}
+
+.photo .handwriting {
+    display: block;
+    margin-top: 9px;
+    text-align: center;
+}
+
+.tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+
+    width: 80px;
+    height: 22px;
+
+    background: #d4b98f88;
+    z-index: 2;
+}
+
+.photo-large {
+    width: min(100%,370px);
+    margin: 10px auto;
+    transform: rotate(-2deg);
+}
+
+.photo-large img {
+    height: clamp(170px,39dvh,365px);
+}
+
+.photo-paper {
+    align-items: center;
+}
+
+.date-stamp {
+    font-size: 10px;
+    border: 1px dashed #b79b83;
+    padding: 8px 12px;
+    color: #987c66;
+    letter-spacing: 1.5px;
+}
+
+/* FIRST CONVERSATION */
+
+.chat-paper {
+    align-items: center;
+    background: #eee5d7;
+}
+
+.chat-print {
+    width: min(100%,330px);
+    padding: 17px;
+    background: #fffcf5;
+    border: 1px solid #cbbba5;
+    box-shadow: 0 12px 30px #5a40321a;
+    position: relative;
+    text-align: left;
+}
+
+.chat-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.chat-date {
+    font-size: 10px;
+    text-align: center;
+    color: var(--muted);
+    margin: 16px 0;
+}
+
+.bubble {
+    width: fit-content;
+    max-width: 88%;
+    padding: 10px 13px;
+    background: #e9e0d3;
+
+    border-radius: 10px 10px 10px 2px;
+
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 9px 0;
+}
+
+.bubble.mine {
+    background: #dfc5bc;
+    margin-left: auto;
+    border-radius: 10px 10px 2px 10px;
+}
+
+.chat-print .handwriting {
+    font-size: 22px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.chat-screenshot {
+    max-height: 42dvh;
+    object-fit: contain;
+}
+
+/* GALLERY */
+
+.collage {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+    margin: 12px auto;
+}
+
+.collage .photo {
+    padding: 7px 7px 13px;
+    transition: transform .3s;
+}
+
+.collage .photo:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.collage .photo:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.collage .photo:hover {
+    transform: rotate(0) scale(1.03);
+}
+
+.collage img {
+    height: clamp(90px,18dvh,170px);
+}
+
+.collage .handwriting {
+    font-size: 20px;
+}
+
+.sticky {
+    width: min(100%,300px);
+    margin: 10px auto;
+    padding: 20px;
+    background: #eee2bb;
+    box-shadow: 3px 5px 12px #64503715;
+    transform: rotate(-2deg);
+}
+
+/* DAYS COUNTER */
+
+.counter-paper {
+    background: #eaded0;
+    align-items: center;
+    text-align: center;
+}
+
+.days-number {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(70px,9vw,125px);
+    color: var(--rose);
+    line-height: 1;
+}
+
+.days-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.counter-photo {
+    width: min(100%,320px);
+    height: clamp(100px,24dvh,230px);
+    border: 7px solid #fffaf0;
+    transform: rotate(-2deg);
+    box-shadow: 0 8px 18px #5d42321a;
+    margin: 10px auto;
+}
+
+/* TIMELINE */
+
+.timeline {
+    width: 100%;
+    border-left: 1px solid #c6ae94;
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -24px;
+    width: 7px;
+    height: 7px;
+    background: #a77c70;
+    border-radius: 50%;
+}
+
+.timeline-item small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--rose);
+}
+
+.timeline-item h3 {
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+/* LITTLE MEMORIES */
+
+#littleMemories {
+    width: 100%;
+}
+
+.memory-note {
+    width: 100%;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.memory-note .handwriting {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.ticket {
+    width: min(100%,340px);
+    padding: 23px;
+    background: #ead5c7;
+    border: 1px dashed #ad8c79;
+    text-align: center;
+    transform: rotate(2deg);
+    box-shadow: 0 8px 20px #5b403315;
+    margin: 0 auto;
+}
+
+.ticket img {
+    height: clamp(130px,28dvh,260px);
+    margin: 15px 0;
+}
+
+.ticket small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.ticket p {
+    margin: 12px 0;
+}
+
+/* FUTURE PLANS */
+
+.bucket-list {
+    width: 100%;
+    display: grid;
+    gap: 10px;
+}
+
+.bucket-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 0;
+    border-bottom: 1px solid var(--line);
+
+    background: transparent;
+    text-align: left;
+    padding: 9px 0;
+
+    font-family: 'Caveat',cursive;
+    font-size: 25px;
+}
+
+.check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #b89c85;
+
+    font-family: 'DM Sans',sans-serif;
+    font-size: 12px;
+}
+
+.bucket-item.selected .check {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose);
+}
+
+.dream-photo {
+    width: min(100%,340px);
+    height: clamp(140px,34dvh,320px);
+    border: 7px solid #fffaf3;
+    box-shadow: 0 10px 25px #6a4b3922;
+    transform: rotate(2deg);
+}
+
+/* ==================================
+   FIXED PREMIUM ENVELOPE
+================================== */
+
+.letter-intro {
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.letter-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 8;
+}
+
+.letter-heading h2 {
+    font-size: clamp(30px,4vw,49px);
+}
+
+.envelope-stage {
+    width: min(100%,340px);
+    padding: 110px 0 12px;
+    position: relative;
+    isolation: isolate;
+}
+
+.envelope {
+    width: 100%;
+    aspect-ratio: 1.65;
+    background: #d8bfa6;
+    position: relative;
+    perspective: 1200px;
+    box-shadow: 0 12px 25px #60433524;
+    border: 1px solid #bfa88e;
+}
+
+.envelope-card {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    top: 8%;
+    bottom: 8%;
+
+    background: #fffaf0;
+    border: 1px solid #c8b59d;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 15px;
+
+    z-index: 2;
+    transition: transform .9s .35s;
+}
+
+.envelope-card .chapter {
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.envelope-card .handwriting {
+    font-size: 30px;
+}
+
+.envelope-left {
+    position: absolute;
+    inset: 0;
+    background: #e3cdb6;
+
+    clip-path: polygon(
+        0 0,
+        62% 58%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+.envelope-right {
+    position: absolute;
+    inset: 0;
+    background: #dcc3ab;
+
+    clip-path: polygon(
+        100% 0,
+        38% 58%,
+        100% 100%
+    );
+
+    z-index: 3;
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #e7d1ba,
+        #d8bea4
+    );
+
+    clip-path: polygon(
+        0 100%,
+        50% 40%,
+        100% 100%
+    );
+
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #ead7c0;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 60%
+    );
+
+    transform-origin: top center;
+    transition: transform .8s ease;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    transform: translate(-50%,-50%);
+
+    width: 56px;
+    height: 56px;
+    border-radius: 46%;
+
+    background: radial-gradient(
+        circle at 25% 20%,
+        #b57c7c,
+        #784747
+    );
+
+    border: 3px double #c79b93;
+    color: #f8deca;
+    font-family: 'Playfair Display',serif;
+    font-size: 21px;
+
+    z-index: 7;
+    box-shadow: 2px 4px 10px #59333240;
+    transition: opacity .35s;
+}
+
+.envelope.opened .seal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.opened .envelope-card {
+    transform: translateY(-52%);
+}
+
+.letter-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+#letterHint {
+    font-size: 24px;
+    text-align: center;
+}
+
+.letter-sheet {
+    width: 100%;
+    padding: 24px;
+
+    background:
+        repeating-linear-gradient(
+            transparent 0,
+            transparent 29px,
+            #bda98c20 30px
+        ),
+        #fffcf2;
+
+    border: 1px solid #d5c5af;
+    box-shadow: 0 10px 20px #6a4b3910;
+    text-align: left;
+}
+
+.letter-sheet p {
+    font-family: 'Caveat',cursive;
+    font-size: clamp(23px,2vw,29px);
+    line-height: 1.3;
+    color: #695146;
+    margin-bottom: 17px;
+}
+
+.letter-sheet .signature {
+    text-align: right;
+    color: var(--rose);
+    margin-bottom: 0;
+}
+
+.letter-sheet.revealed {
+    animation: letterReveal .7s ease both;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ENDING */
+
+.ending-copy {
+    align-items: center;
+    text-align: center;
+}
+
+.ending-copy h2 {
+    font-size: clamp(37px,5vw,67px);
+}
+
+/* NAVIGATION */
+
+footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 0 7px;
+    flex-shrink: 0;
+}
+
+.nav {
+    width: fit-content;
+    min-height: 44px;
+    padding: 12px 18px;
+
+    border: 1px solid #aa9580;
+    background: #ffffff15;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+#next {
+    justify-self: end;
+}
+
+.status {
+    font-size: 10px;
+    text-align: center;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.progress {
+    width: min(100%,150px);
+    height: 2px;
+    margin: 9px auto 0;
+    background: #a58f7833;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--rose);
+    transition: width .4s;
+}
+
+.footer-brand {
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.swipe-hint {
+    display: none;
+}
+
+/* PHOTO VIEWER */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90%,500px);
+    max-height: 85dvh;
+    overflow: auto;
+
+    padding: 20px;
+    background: #fffaf1;
+    border: 1px solid #c7b49c;
+
+    color: var(--ink);
+    box-shadow: 0 20px 80px #48362c44;
+}
+
+dialog::backdrop {
+    background: #3a2d25bb;
+    backdrop-filter: blur(8px);
+}
+
+dialog img {
+    max-height: 55dvh;
+    object-fit: contain;
+}
+
+dialog h3 {
+    margin: 16px 0 10px;
+}
+
+.close {
+    display: block;
+    margin: 0 0 10px auto;
+    background: transparent;
+    border: 0;
+    font-size: 27px;
+}
+
+/* ==================================
+   MOBILE LANDSCAPE EXPERIENCE
+
+   Same double-page book as desktop.
+================================== */
+
+@media (orientation:landscape)
+and (max-height:600px)
+and (pointer:coarse) {
+
+    .app {
+        padding:
+            max(5px,env(safe-area-inset-top))
+            max(14px,env(safe-area-inset-right))
+            max(5px,env(safe-area-inset-bottom))
+            max(14px,env(safe-area-inset-left));
+    }
+
+    header {
+        padding: 0 5px 7px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand small {
+        font-size: 6px;
+        margin-top: 1px;
+    }
+
+    .edition {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .music {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .book {
+        width: min(100%,850px);
+        border-width: 3px;
+        border-radius: 3px 7px 7px 3px;
+
+        box-shadow:
+            3px 3px 0 #e2d5c4,
+            5px 5px 0 #ac9280,
+            0 12px 25px #56433525;
+    }
+
+    .spread.active {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .paper {
+        padding: clamp(10px,3vh,23px);
+        gap: clamp(5px,1.5vh,10px);
+        overflow: auto;
+    }
+
+    .spread.active::after {
+        width: 21px;
+    }
+
+    .bookmark {
+        width: 12px;
+        height: 30px;
+        top: -3px;
+        right: 15px;
+    }
+
+    .chapter {
+        font-size: 6.5px;
+        letter-spacing: 1.5px;
+    }
+
+    h1 {
+        font-size: clamp(30px,9vh,48px);
+        letter-spacing: -1.5px;
+    }
+
+    h2 {
+        font-size: clamp(22px,7vh,37px);
+        letter-spacing: -.7px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    p {
+        font-size: clamp(10px,2.8vh,12px);
+        line-height: 1.5;
+    }
+
+    .handwriting {
+        font-size: clamp(18px,5.5vh,25px);
+    }
+
+    .names {
+        font-size: 25px;
+    }
+
+    .established {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .btn {
+        min-height: 30px;
+        padding: 7px 16px;
+        font-size: 9px;
+    }
+
+    .cover-image,
+    .ending-photo {
+        padding: 10px;
+    }
+
+    .photo {
+        padding: 5px 5px 8px;
+    }
+
+    .photo-large {
+        width: min(83%,220px);
+        margin: 3px auto;
+    }
+
+    .photo-large img {
+        height: clamp(80px,36vh,185px);
+    }
+
+    .photo-large .handwriting {
+        font-size: 17px;
+        margin-top: 4px;
+    }
+
+    .tape {
+        width: 48px;
+        height: 12px;
+        top: -6px;
+    }
+
+    .date-stamp {
+        font-size: 8px;
+        padding: 4px 7px;
+    }
+
+    .page-label {
+        font-size: 12px;
+        right: 12px;
+        bottom: 6px;
+    }
+
+    .chat-print {
+        width: min(100%,240px);
+        padding: 9px;
+    }
+
+    .chat-title {
+        font-size: 7px;
+        padding-bottom: 7px;
+    }
+
+    .chat-date {
+        font-size: 8px;
+        margin: 6px 0;
+    }
+
+    .bubble {
+        font-size: 9px;
+        margin: 4px 0;
+        padding: 5px 8px;
+    }
+
+    .chat-print .handwriting {
+        font-size: 15px;
+        margin-top: 5px;
+    }
+
+    .chat-screenshot {
+        max-height: 39vh;
+    }
+
+    .collage {
+        width: min(100%,310px);
+        gap: 9px;
+        margin: 4px auto;
+    }
+
+    .collage img {
+        height: clamp(45px,17vh,95px);
+    }
+
+    .collage .photo {
+        padding: 4px 4px 5px;
+    }
+
+    .collage .handwriting {
+        font-size: 14px;
+        margin-top: 3px;
+    }
+
+    .sticky {
+        padding: 8px 12px;
+        margin: 4px 0;
+    }
+
+    .days-number {
+        font-size: clamp(45px,14vh,75px);
+    }
+
+    .days-label {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .counter-photo {
+        width: min(75%,200px);
+        height: clamp(60px,25vh,140px);
+        border-width: 4px;
+        margin: 4px auto;
+    }
+
+    .timeline {
+        margin: 4px 0;
+        padding-left: 15px;
+    }
+
+    .timeline-item {
+        margin-bottom: 9px;
+    }
+
+    .timeline-item::before {
+        left: -18px;
+        width: 5px;
+        height: 5px;
+    }
+
+    .timeline-item h3 {
+        font-size: 17px;
+        margin: 3px 0;
+    }
+
+    .timeline-item small {
+        font-size: 7px;
+    }
+
+    .memory-note {
+        padding: 6px 0;
+    }
+
+    .memory-note .handwriting {
+        font-size: 19px;
+        margin-bottom: 3px;
+    }
+
+    .ticket {
+        width: min(88%,240px);
+        padding: 10px;
+    }
+
+    .ticket img {
+        height: clamp(65px,26vh,140px);
+        margin: 6px 0;
+    }
+
+    .ticket small {
+        font-size: 7px;
+    }
+
+    .ticket p {
+        margin: 5px 0;
+    }
+
+    .bucket-list {
+        gap: 2px;
+    }
+
+    .bucket-item {
+        font-size: 17px;
+        padding: 3px 0;
+        gap: 7px;
+    }
+
+    .check {
+        width: 15px;
+        height: 15px;
+        font-size: 9px;
+    }
+
+    .dream-photo {
+        width: min(85%,240px);
+        height: clamp(90px,44vh,235px);
+        border-width: 4px;
+    }
+
+    /* LANDSCAPE ENVELOPE FIX */
+
+    .letter-intro {
+        gap: 5px;
+    }
+
+    .letter-heading {
+        gap: 4px;
+    }
+
+    .letter-heading h2 {
+        font-size: clamp(22px,7vh,35px);
+    }
+
+    .envelope-stage {
+        width: min(75%,190px);
+        padding: clamp(35px,14vh,65px) 0 4px;
+    }
+
+    .envelope-card {
+        padding: 5px;
+        gap: 3px;
+    }
+
+    .envelope-card .chapter {
+        font-size: 6px;
+    }
+
+    .envelope-card .handwriting {
+        font-size: 19px;
+    }
+
+    .seal {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        border-width: 2px;
+    }
+
+    .letter-actions {
+        gap: 5px;
+    }
+
+    #letterHint {
+        font-size: 17px;
+    }
+
+    .letter-sheet {
+        padding: 12px;
+    }
+
+    .letter-sheet p {
+        font-size: clamp(16px,5vh,22px);
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .ending-copy h2 {
+        font-size: clamp(28px,8vh,43px);
+    }
+
+    footer {
+        padding: 7px 0 1px;
+        gap: 12px;
+    }
+
+    .nav {
+        min-height: 32px;
+        padding: 6px 16px;
+        font-size: 9px;
+    }
+
+    .status {
+        font-size: 8px;
+    }
+
+    .progress {
+        margin-top: 5px;
+    }
+
+    .footer-brand {
+        font-size: 6px;
+        margin-top: 2px;
+    }
+
+    .rule {
+        width: 28px;
+    }
+
+}
+
+/* ==================================
+   PORTRAIT FALLBACK
+
+   Activated if customer chooses
+   Continue in portrait.
+================================== */
+
+@media(max-width:700px)
+and (orientation:portrait) {
+
+    .app {
+        padding:
+            max(8px,env(safe-area-inset-top))
+            12px
+            max(8px,env(safe-area-inset-bottom));
+    }
+
+    header {
+        padding: 3px 3px 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .brand small {
+        font-size: 6px;
+    }
+
+    .edition {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .music {
+        width: 36px;
+        height: 36px;
+    }
+
+    .book {
+        width: min(100%,460px);
+        max-height: none;
+        border: 2px solid #a48b7e;
+        border-radius: 5px 10px 10px 5px;
+
+        box-shadow:
+            3px 3px 0 #ddcfbc,
+            5px 5px 0 #af9684,
+            0 14px 35px #54433522;
+
+        perspective: 1600px;
+    }
+
+    .bookmark {
+        width: 13px;
+        height: 34px;
+        top: -2px;
+        right: 13px;
+    }
+
+    .spread.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+
+        gap: clamp(8px,1.4dvh,14px);
+        padding: clamp(13px,4vw,24px);
+
+        overflow: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+
+        background: radial-gradient(
+            ellipse at top,
+            #fffdf7,
+            #f5eee3
+        );
+
+        text-align: center;
+    }
+
+    .spread.active > .paper {
+        display: contents;
+    }
+
+    .spread.active > .paper > * {
+        flex-shrink: 0;
+        max-width: 100%;
+    }
+
+    .spread.active::after,
+    .paper::before,
+    .page-label {
+        display: none !important;
+    }
+
+    .spread.active > .paper > .rule {
+        display: none;
+    }
+
+    .chapter {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+        order: -3;
+    }
+
+    h1,h2 {
+        order: -2;
+    }
+
+    h1 {
+        font-size: clamp(37px,10vw,54px);
+        letter-spacing: -1.8px;
+    }
+
+    h2 {
+        font-size: clamp(29px,8vw,42px);
+        letter-spacing: -.9px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.6;
+        max-width: 345px;
+    }
+
+    .handwriting {
+        font-size: 24px;
+        line-height: 1.15;
+    }
+
+    .names {
+        font-size: 32px;
+    }
+
+    .btn {
+        border-radius: 25px;
+        min-height: 44px;
+    }
+
+    .cover.active .cover-image,
+    .ending.active .ending-photo {
+
+        order: -1;
+
+        width: min(90%,300px);
+        height: clamp(130px,30dvh,280px);
+        padding: 7px;
+
+        background: #fffdf8;
+        border: 1px solid #e0d4c5;
+
+        transform: rotate(-2deg);
+
+        box-shadow: 0 9px 24px #55433520;
+        flex-shrink: 0;
+    }
+
+    .photo-large {
+        order: -1;
+        width: min(88%,310px);
+        margin: 6px auto;
+    }
+
+    .photo-large img {
+        height: clamp(130px,29dvh,265px);
+    }
+
+    .photo-large .handwriting {
+        font-size: 22px;
+        margin-top: 5px;
+    }
+
+    .photo {
+        padding: 7px 7px 13px;
+    }
+
+    .tape {
+        width: 65px;
+        height: 18px;
+        top: -9px;
+    }
+
+    .chat-print {
+        order: -1;
+        width: min(100%,330px);
+        padding: 13px;
+    }
+
+    .chat-date {
+        margin: 9px 0;
+    }
+
+    .bubble {
+        padding: 8px 11px;
+        margin: 6px 0;
+    }
+
+    .chat-print .handwriting {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+
+    .chat-screenshot {
+        max-height: 33dvh;
+    }
+
+    .collage {
+        order: -1;
+        max-width: 355px;
+        gap: 11px;
+        padding: 4px;
+        margin: 5px auto;
+    }
+
+    .collage img {
+        height: clamp(80px,17dvh,155px);
+    }
+
+    .collage .photo {
+        padding: 6px 6px 9px;
+    }
+
+    .collage .handwriting {
+        font-size: 19px;
+        margin-top: 6px;
+    }
+
+    .sticky {
+        display: none;
+    }
+
+    .days-number {
+        font-size: clamp(72px,21vw,110px);
+    }
+
+    .counter-photo {
+        width: min(88%,300px);
+        height: clamp(130px,29dvh,265px);
+        margin: 6px auto;
+    }
+
+    .timeline {
+        max-width: 330px;
+        text-align: left;
+        margin: 10px auto;
+    }
+
+    .timeline-item {
+        margin-bottom: 18px;
+    }
+
+    #littleMemories {
+        text-align: left;
+    }
+
+    .memory-note {
+        padding: 14px 0;
+    }
+
+    .ticket {
+        width: min(95%,340px);
+        padding: 17px;
+        transform: rotate(-1deg);
+    }
+
+    .ticket img {
+        height: clamp(150px,31dvh,280px);
+        margin: 12px 0;
+    }
+
+    .dream-photo {
+        order: -1;
+        width: min(85%,280px);
+        height: clamp(80px,16dvh,145px);
+        border-width: 5px;
+    }
+
+    .bucket-list {
+        max-width: 340px;
+        gap: 4px;
+        text-align: left;
+    }
+
+    .bucket-item {
+        font-size: 23px;
+        padding: 6px 0;
+    }
+
+    .letter-heading {
+        order: -3;
+        gap: 10px;
+    }
+
+    .letter-heading h2 {
+        font-size: clamp(29px,8vw,40px);
+    }
+
+    .envelope-stage {
+        width: min(85%,290px);
+        padding: 100px 0 10px;
+        order: -1;
+    }
+
+    .envelope-card .handwriting {
+        font-size: 27px;
+    }
+
+    .letter-actions {
+        gap: 10px;
+    }
+
+    #letterHint {
+        font-size: 23px;
+    }
+
+    .letter-sheet {
+        max-width: 350px;
+        padding: 18px;
+    }
+
+    .letter-sheet p {
+        font-size: clamp(22px,6vw,27px);
+        line-height: 1.28;
+        margin-bottom: 13px;
+    }
+
+    .spread.split-mobile[data-part="0"]
+    > .paper:nth-of-type(2),
+
+    .spread.split-mobile[data-part="1"]
+    > .paper:nth-of-type(1) {
+        display: none !important;
+    }
+
+    .ending-copy h2 {
+        font-size: clamp(32px,9vw,44px);
+    }
+
+    .flip-layer {
+        perspective: 1600px;
+    }
+
+    .flip-leaf {
+        width: 100%;
+    }
+
+    .flip-leaf.forward,
+    .flip-leaf.backward {
+        left: 0;
+    }
+
+    .flip-copy {
+        width: 100% !important;
+        left: 0 !important;
+    }
+
+    footer {
+        padding: 12px 0 2px;
+        gap: 10px;
+    }
+
+    .nav {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 0;
+        background: #faf6ee;
+    }
+
+    .nav::after {
+        content: '←';
+        font-size: 20px;
+    }
+
+    #next::after {
+        content: '→';
+    }
+
+    #next {
+        color: #fffaf0;
+        background: var(--cover);
+        border-color: var(--cover);
+    }
+
+    .footer-brand {
+        font-size: 7px;
+        margin-top: 4px;
+    }
+
+    .swipe-hint {
+        display: block;
+        text-align: center;
+        font-size: 9px;
+        color: var(--muted);
+        margin: 5px 0;
+    }
+
+}
+
+@media(max-width:700px)
+and (max-height:720px)
+and (orientation:portrait) {
+
+    .spread.active {
+        padding: 12px 15px;
+        gap: 7px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .handwriting {
+        font-size: 22px;
+    }
+
+    .names {
+        font-size: 27px;
+    }
+
+    .cover.active .cover-image,
+    .ending.active .ending-photo {
+        height: 145px;
+    }
+
+    .photo-large img {
+        height: 165px;
+    }
+
+    .collage img {
+        height: 90px;
+    }
+
+    .counter-photo {
+        height: 150px;
+    }
+
+    .days-number {
+        font-size: 75px;
+    }
+
+    .ticket img {
+        height: 155px;
+    }
+
+    .dream-photo {
+        height: 85px;
+    }
+
+    .bucket-item {
+        font-size: 21px;
+        padding: 5px 0;
+    }
+
+    .letter-heading h2 {
+        font-size: 29px;
+    }
+
+    .envelope-stage {
+        width: min(82%,240px);
+        padding: 84px 0 8px;
+    }
+
+    .seal {
+        width: 46px;
+        height: 46px;
+    }
+
+    .letter-sheet {
+        padding: 13px;
+    }
+
+    .letter-sheet p {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .rotate-animation {
+        transform: scale(.85);
+        margin-bottom: -4px;
+    }
+
+    .rotate-brand {
+        top: 20px;
+    }
+
+    .rotate-footer {
+        bottom: 15px;
+        font-size: 7px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .phone {
+        transform: rotate(90deg);
+    }
+
+    .mini-book {
+        transform: rotate(-90deg);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==================================
+     ANIMATED ROTATE PHONE INTRO
+================================== -->
+
+<div class="rotate-screen"
+id="rotateScreen"
+aria-hidden="true">
+
+    <div class="rotate-brand">
+
+        TinYBow
+
+        <small>Personal keepsakes</small>
+
+    </div>
+
+    <div class="rotate-animation">
+
+        <div class="rotate-circle"></div>
+
+        <div class="phone">
+
+            <div class="phone-screen">
+
+                <div class="phone-camera"></div>
+
+                <div class="mini-book">
+
+                    <div class="mini-page">
+
+                        <div class="mini-title">
+                            Our Story
+                        </div>
+
+                        <div class="mini-line"></div>
+                        <div class="mini-line"></div>
+                        <div class="mini-line"></div>
+
+                    </div>
+
+                    <div class="mini-page">
+
+                        <div class="mini-picture"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h1>
+        A little turn,
+        <em>a beautiful story.</em>
+    </h1>
+
+    <p class="rotate-description">
+        Rotate your phone sideways to
+        experience our memories just like
+        a real, open storybook.
+    </p>
+
+    <div class="rotate-status">
+
+        <span class="waiting-dot"></span>
+
+        Waiting for landscape mode...
+
+    </div>
+
+    <button class="portrait-continue"
+    onclick="continuePortrait()">
+
+        Continue in portrait instead
+
+    </button>
+
+    <div class="rotate-footer">
+        Made to be remembered.
+    </div>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div class="app" id="app">
+
+<header>
+
+    <div class="brand">
+
+        TinYBow
+
+        <small>Personal keepsakes</small>
+
+    </div>
+
+    <div class="edition">
+        The memory book
+    </div>
+
+    <button class="music"
+    id="music"
+    onclick="toggleMusic()"
+    aria-label="Play or pause music">
+
+        ♫
+
+    </button>
+
+</header>
+
+<main>
+
+<div class="book" id="book">
+
+<div class="bookmark"></div>
+
+<!-- COVER -->
+
+<section class="spread cover active">
+
+    <div class="paper cover-copy">
+
+        <span class="chapter">
+            A collection of our memories
+        </span>
+
+        <h1>
+            The Story <em>of Us.</em>
+        </h1>
+
+        <div class="rule"></div>
+
+        <div class="names couple-names"></div>
+
+        <p>
+            All the little moments that
+            became something much bigger.
+        </p>
+
+        <div class="established"
+        id="established"></div>
+
+        <button class="btn" onclick="turn(1)">
+            Open our book →
+        </button>
+
+    </div>
+
+    <div class="cover-image">
+
+        <img id="coverPhoto"
+        alt="Our favourite photograph">
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 01 -->
+
+<section class="spread">
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 01 — The beginning
+        </span>
+
+        <h2>
+            Where it all <em>began.</em>
+        </h2>
+
+        <div class="date-stamp"
+        id="firstDate"></div>
+
+        <p id="firstStory"></p>
+
+        <div class="handwriting">
+            And just like that, there was us.
+        </div>
+
+        <div class="rule"></div>
+
+        <span class="page-label">01</span>
+
+    </div>
+
+    <div class="paper photo-paper">
+
+        <div class="photo photo-large">
+
+            <div class="tape"></div>
+
+            <img id="firstPhoto"
+            alt="The beginning of our story">
+
+            <span class="handwriting">
+                Where everything started.
+            </span>
+
+        </div>
+
+        <span class="page-label">02</span>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 02 -->
+
+<section class="spread">
+
+    <div class="paper chat-paper">
+
+        <div class="chat-print">
+
+            <div class="tape"></div>
+
+            <div class="chat-title">
+                OUR FIRST CONVERSATION
+            </div>
+
+            <div id="chatContent"></div>
+
+            <div class="handwriting">
+                The beginning of endless conversations.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 02 — The first hello
+        </span>
+
+        <h2>
+            It started with
+            <em>a message.</em>
+        </h2>
+
+        <p id="chatStory"></p>
+
+        <div class="handwriting">
+            If only we knew then.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 03 -->
+
+<section class="spread">
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 03 — Our photographs
+        </span>
+
+        <h2>
+            Us, through <em>the lens.</em>
+        </h2>
+
+        <p>
+            Pictures that probably look ordinary
+            to everyone else, but mean everything
+            to us.
+        </p>
+
+        <div class="sticky">
+
+            <div class="handwriting">
+                Note to self:
+                take more pictures together.
+            </div>
+
+        </div>
+
+        <p>
+            Tap any photograph to see
+            the memory behind it.
+        </p>
+
+    </div>
+
+    <div class="paper">
+
+        <div class="collage"
+        id="collage"></div>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 04 -->
+
+<section class="spread">
+
+    <div class="paper counter-paper">
+
+        <span class="chapter">
+            Time spent knowing you
+        </span>
+
+        <div class="days-number"
+        id="days"></div>
+
+        <div class="days-label">
+            Days of our story
+        </div>
+
+        <img class="counter-photo"
+        id="counterPhoto"
+        alt="Time together">
+
+        <div class="handwriting">
+            And still counting...
+        </div>
+
+    </div>
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 04 — Our timeline
+        </span>
+
+        <h2>
+            Dates worth <em>remembering.</em>
+        </h2>
+
+        <div class="timeline"
+        id="timeline"></div>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 05 -->
+
+<section class="spread">
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 05 — The little things
+        </span>
+
+        <h2>
+            Our favourite <em>kind of chaos.</em>
+        </h2>
+
+        <div id="littleMemories"></div>
+
+    </div>
+
+    <div class="paper photo-paper">
+
+        <div class="ticket">
+
+            <small>
+                ADMIT TWO — A FAVOURITE MEMORY
+            </small>
+
+            <img id="funnyPhoto"
+            alt="One of our favourite days">
+
+            <h3>That one day.</h3>
+
+            <p id="funnyCaption"></p>
+
+            <div class="handwriting">
+                Would happily do it again.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 06 -->
+
+<section class="spread">
+
+    <div class="paper photo-paper">
+
+        <div class="photo photo-large">
+
+            <div class="tape"></div>
+
+            <img id="favouritePhoto"
+            alt="My favourite picture of us">
+
+            <span class="handwriting">
+                My favourite photograph.
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 06 — My favourite
+        </span>
+
+        <h2>
+            If I could
+            <em>keep one moment.</em>
+        </h2>
+
+        <p id="favouriteStory"></p>
+
+        <div class="handwriting">
+            This one. Always.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 07 -->
+
+<section class="spread">
+
+    <div class="paper">
+
+        <span class="chapter">
+            Chapter 07 — What's next
+        </span>
+
+        <h2>
+            Our unwritten <em>chapters.</em>
+        </h2>
+
+        <p>
+            A few things we still have
+            to experience together.
+        </p>
+
+        <div class="bucket-list"
+        id="bucketList"></div>
+
+        <div class="handwriting"
+        id="bucketMessage">
+            So much left to look forward to.
+        </div>
+
+    </div>
+
+    <div class="paper photo-paper">
+
+        <img class="dream-photo"
+        id="dreamPhoto"
+        alt="Somewhere we dream of visiting">
+
+        <span class="handwriting">
+            Someday, somewhere, together.
+        </span>
+
+    </div>
+
+</section>
+
+<!-- CHAPTER 08 — PERSONAL LETTER -->
+
+<section class="spread letter-spread">
+
+    <div class="paper letter-intro">
+
+        <div class="letter-heading">
+
+            <span class="chapter">
+                Personal correspondence
+            </span>
+
+            <h2>A letter <em>for you.</em></h2>
+
+        </div>
+
+        <div class="envelope-stage">
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-card">
+
+                    <span class="chapter">
+                        PERSONAL & PRIVATE
+                    </span>
+
+                    <div class="handwriting">
+                        For <span class="recipient"></span>
+                    </div>
+
+                </div>
+
+                <div class="envelope-left"></div>
+                <div class="envelope-right"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-flap"></div>
+
+                <button class="seal"
+                onclick="openLetter()"
+                aria-label="Break the wax seal">
+
+                    A
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="letter-actions">
+
+            <div class="handwriting"
+            id="letterHint">
+                Some things are better written.
+            </div>
+
+            <button class="btn outline"
+            onclick="openLetter()"
+            id="letterButton">
+
+                Open the letter
+
+            </button>
+
+            <button class="btn"
+            onclick="turn(1)"
+            id="readAgain"
+            hidden>
+
+                Read the letter →
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="paper">
+
+        <div id="letterPlaceholder">
+
+            <span class="chapter">
+                A personal note
+            </span>
+
+            <h2 style="margin-top:15px">
+                Words I want <em>you to keep.</em>
+            </h2>
+
+            <p style="margin-top:15px">
+                Open the envelope to read
+                what I wrote for you.
+            </p>
+
+        </div>
+
+        <div class="letter-sheet"
+        id="letterSheet"
+        hidden>
+
+            <p>
+                Dear <span class="recipient"></span>,
+            </p>
+
+            <div id="letterBody"></div>
+
+            <p class="signature">
+                Yours,
+                <span class="sender"></span>
+            </p>
+
+        </div>
+
+        <button class="btn"
+        id="letterNext"
+        onclick="turn(1)"
+        hidden>
+
+            The final page →
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FINAL PAGE -->
+
+<section class="spread ending">
+
+    <div class="ending-photo">
+
+        <img id="endingPhoto"
+        alt="Our story continues">
+
+    </div>
+
+    <div class="paper ending-copy">
+
+        <span class="chapter">
+            The story continues
+        </span>
+
+        <h2>
+            This isn't <em>the last page.</em>
+        </h2>
+
+        <div class="rule"></div>
+
+        <p>
+            There are still so many photographs
+            to take, places to see, conversations
+            to have and memories to make.
+        </p>
+
+        <div class="handwriting">
+            Here's to all our next chapters.
+        </div>
+
+        <div class="names couple-names"></div>
+
+        <button class="btn" onclick="restart()">
+
+            Read our story again ↺
+
+        </button>
+
+        <span class="chapter"
+        style="font-size:7px;order:0">
+
+            Made exclusively for you
+
+        </span>
+
+    </div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+
+    <button class="nav"
+    id="previous"
+    onclick="turn(-1)"
+    aria-label="Previous page"
+    disabled>
+
+        ← Previous
+
+    </button>
+
+    <div class="status">
+
+        <span id="pageCount"></span>
+
+        <div class="progress">
+
+            <span id="progressBar"></span>
+
+        </div>
+
+    </div>
+
+    <button class="nav"
+    id="next"
+    onclick="turn(1)"
+    aria-label="Next page">
+
+        Next page →
+
+    </button>
+
+</footer>
+
+<div class="swipe-hint">
+
+    Swipe or tap the arrows to turn a page
+
+</div>
+
+<div class="footer-brand">
+
+    A TinYBow keepsake
+
+</div>
+
+</div>
+
+<!-- PHOTO VIEWER -->
+
+<dialog id="viewer">
+
+    <button class="close"
+    onclick="document.getElementById('viewer').close()"
+    aria-label="Close photograph">
+
+        ×
+
+    </button>
+
+    <img id="viewerImage"
+    alt="Our personal memory">
+
+    <h3 id="viewerTitle"></h3>
+
+    <p id="viewerText"></p>
+
+    <div class="handwriting"
+    id="viewerDate"
+    style="margin-top:15px"></div>
+
+</dialog>
+
+<script>
+
+/* ==================================
+   CUSTOMER PERSONALIZATION
+
+   Change these details for each order.
+================================== */
+
+const CONFIG = {
+
+    sender: "Alex",
+
+    recipient: "Jamie",
+
+    startDate: "2024-06-15",
+
+    firstStory:
+        "It was an ordinary day. Neither of us knew that this would become the beginning of something we would remember for years. Looking back, I am so glad our paths crossed.",
+
+    chatStory:
+        "One simple hello turned into hours of conversations. Then came the random messages, the late-night talks, and the feeling that there was always something more to say.",
+
+    chatScreenshot: "",
+
+    chat: [
+
+        {
+            mine: false,
+            text: "Hey! How are you?"
+        },
+
+        {
+            mine: true,
+            text: "I'm good, what about you?"
+        },
+
+        {
+            mine: false,
+            text: "Pretty good actually."
+        },
+
+        {
+            mine: true,
+            text: "So, tell me about yourself."
+        }
+
+    ],
+
+    photos: {
+
+        cover:
+            "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=85",
+
+        first:
+            "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=85",
+
+        counter:
+            "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=85",
+
+        funny:
+            "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85",
+
+        favourite:
+            "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85",
+
+        dream:
+            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
+
+        ending:
+            "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+
+    },
+
+    memories: [
+
+        {
+
+            image:
+                "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=85",
+
+            title: "Just us.",
+
+            date: "June 2024",
+
+            text:
+                "One of those moments I wish I could go back to."
+
+        },
+
+        {
+
+            image:
+                "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85",
+
+            title: "Coffee dates.",
+
+            date: "August 2024",
+
+            text:
+                "The coffee was good. The company was better."
+
+        },
+
+        {
+
+            image:
+                "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85",
+
+            title: "Our adventures.",
+
+            date: "December 2024",
+
+            text:
+                "No perfect plans, just memories we made along the way."
+
+        },
+
+        {
+
+            image:
+                "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85",
+
+            title: "Small gestures.",
+
+            date: "February 2025",
+
+            text:
+                "Sometimes the smallest things mean the most."
+
+        }
+
+    ],
+
+    timeline: [
+
+        {
+            date: "15 June 2024",
+            title: "Our first hello",
+            text: "Where everything began."
+        },
+
+        {
+            date: "22 June 2024",
+            title: "The first long conversation",
+            text: "Neither of us wanted to say goodbye."
+        },
+
+        {
+            date: "10 August 2024",
+            title: "Our first day out",
+            text: "A day worth remembering."
+        }
+
+    ],
+
+    littleMemories: [
+
+        {
+            title: "Our late-night conversations",
+            text: "Five more minutes somehow always became another hour."
+        },
+
+        {
+            title: "Our inside jokes",
+            text: "The things nobody else would find funny."
+        },
+
+        {
+            title: "Our random plans",
+            text: "The unplanned moments usually became the best ones."
+        }
+
+    ],
+
+    funnyCaption:
+        "Nothing went according to plan, and somehow it became one of our favourite days.",
+
+    favouriteStory:
+        "Not because it is a perfect photograph. Not because we look particularly good. Simply because whenever I see it, I remember exactly how happy I felt in that moment.",
+
+    bucketList: [
+
+        "Take a spontaneous road trip",
+
+        "Watch the sunrise together",
+
+        "Visit somewhere completely new",
+
+        "Recreate our first photograph",
+
+        "Make another memory book someday"
+
+    ],
+
+    letter: [
+
+        "Looking through these memories made me realize how many beautiful moments we have collected without even noticing.",
+
+        "The ordinary days, the ridiculous jokes, the photographs and all those conversations. I would keep every one of them.",
+
+        "I hope we keep making memories that deserve another book."
+
+    ]
+
+};
+
+
+/* ==================================
+   BASIC UTILITIES
+================================== */
+
+const $ = id => document.getElementById(id);
+
+const portraitLayout = matchMedia(
+    '(max-width:700px) and (orientation:portrait)'
+);
+
+const portraitOrientation = matchMedia(
+    '(orientation:portrait)'
+);
+
+const coarsePointer = matchMedia(
+    '(pointer:coarse)'
+);
+
+const reducedMotion = matchMedia(
+    '(prefers-reduced-motion:reduce)'
+);
+
+function create(tag,className,text) {
+
+    const element = document.createElement(tag);
+
+    if(className) {
+        element.className = className;
+    }
+
+    if(text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+
+}
+
+
+/* ==================================
+   MOBILE ORIENTATION DETECTION
+================================== */
+
+let portraitAllowed = false;
+
+function isMobileDevice() {
+
+    return coarsePointer.matches ||
+
+        /Android|iPhone|iPad|iPod/i.test(
+            navigator.userAgent
+        );
+
+}
+
+function updateOrientation() {
+
+    const shouldShow =
+
+        isMobileDevice() &&
+
+        portraitOrientation.matches &&
+
+        !portraitAllowed;
+
+    $('rotateScreen').classList.toggle(
+        'visible',
+        shouldShow
+    );
+
+    $('rotateScreen').setAttribute(
+        'aria-hidden',
+        String(!shouldShow)
+    );
+
+    $('rotateScreen').inert = !shouldShow;
+
+    $('app').inert = shouldShow;
+
+}
+
+function continuePortrait() {
+
+    portraitAllowed = true;
+
+    updateOrientation();
+
+}
+
+function orientationChanged() {
+
+    if(!portraitOrientation.matches) {
+
+        portraitAllowed = false;
+
+    }
+
+    updateOrientation();
+
+}
+
+portraitOrientation.addEventListener(
+    'change',
+    orientationChanged
+);
+
+window.addEventListener(
+    'resize',
+    updateOrientation
+);
+
+window.addEventListener(
+    'orientationchange',
+    () => {
+
+        setTimeout(
+            orientationChanged,
+            150
+        );
+
+    }
+);
+
+
+/* ==================================
+   IMAGE FALLBACK
+================================== */
+
+function setImage(element,source) {
+
+    element.onerror = () => {
+
+        element.onerror = null;
+
+        element.src =
+
+            'data:image/svg+xml;charset=utf-8,' +
+
+            encodeURIComponent(`
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                width="800" height="650">
+
+                    <rect width="800"
+                    height="650"
+                    fill="#ded2c1"/>
+
+                    <rect x="25" y="25"
+                    width="750" height="600"
+                    stroke="#b5a18a"
+                    fill="none"/>
+
+                    <text x="400" y="325"
+                    text-anchor="middle"
+                    fill="#897566"
+                    font-family="Georgia"
+                    font-size="26">
+
+                        Your photograph here
+
+                    </text>
+
+                </svg>
+
+            `);
+
+    };
+
+    element.src = source;
+
+}
+
+
+/* ==================================
+   PERSONAL DETAILS
+================================== */
+
+document.querySelectorAll('.couple-names')
+.forEach(element => {
+
+    element.textContent =
+        CONFIG.sender + ' & ' + CONFIG.recipient;
+
+});
+
+document.querySelectorAll('.recipient')
+.forEach(element => {
+
+    element.textContent = CONFIG.recipient;
+
+});
+
+document.querySelectorAll('.sender')
+.forEach(element => {
+
+    element.textContent = CONFIG.sender;
+
+});
+
+document.querySelector('.seal').textContent =
+    CONFIG.sender.charAt(0);
+
+const startDate = new Date(
+    CONFIG.startDate + 'T00:00:00'
+);
+
+$('established').textContent =
+    'EST. ' + startDate.getFullYear();
+
+$('firstDate').textContent =
+    startDate.toLocaleDateString('en-GB',{
+
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+
+    });
+
+$('firstStory').textContent =
+    CONFIG.firstStory;
+
+$('chatStory').textContent =
+    CONFIG.chatStory;
+
+$('funnyCaption').textContent =
+    CONFIG.funnyCaption;
+
+$('favouriteStory').textContent =
+    CONFIG.favouriteStory;
+
+const imageMap = {
+
+    coverPhoto: 'cover',
+
+    firstPhoto: 'first',
+
+    counterPhoto: 'counter',
+
+    funnyPhoto: 'funny',
+
+    favouritePhoto: 'favourite',
+
+    dreamPhoto: 'dream',
+
+    endingPhoto: 'ending'
+
+};
+
+Object.entries(imageMap)
+.forEach(([id,key]) => {
+
+    setImage($(id),CONFIG.photos[key]);
+
+});
+
+
+/* ==================================
+   RELATIONSHIP DAYS COUNTER
+================================== */
+
+function updateDays() {
+
+    const now = new Date();
+
+    const today = Date.UTC(
+
+        now.getFullYear(),
+
+        now.getMonth(),
+
+        now.getDate()
+
+    );
+
+    const beginning = Date.UTC(
+
+        startDate.getFullYear(),
+
+        startDate.getMonth(),
+
+        startDate.getDate()
+
+    );
+
+    const days = Math.max(
+
+        0,
+
+        Math.floor(
+            (today-beginning)/86400000
+        )
+
+    );
+
+    $('days').textContent =
+
+        Number.isFinite(days)
+
+        ? days.toLocaleString()
+
+        : '—';
+
+}
+
+updateDays();
+
+setInterval(updateDays,60000);
+
+
+/* ==================================
+   FIRST CONVERSATION
+================================== */
+
+if(CONFIG.chatScreenshot) {
+
+    const image = create(
+        'img',
+        'chat-screenshot'
+    );
+
+    image.alt = 'Our original conversation';
+
+    setImage(image,CONFIG.chatScreenshot);
+
+    $('chatContent').appendChild(image);
+
+} else {
+
+    $('chatContent').appendChild(
+
+        create(
+            'div',
+            'chat-date',
+            'The first hello — demo conversation'
+        )
+
+    );
+
+    CONFIG.chat.forEach(message => {
+
+        const bubble = create(
+
+            'div',
+
+            'bubble' +
+            (message.mine?' mine':''),
+
+            message.text
+
+        );
+
+        $('chatContent').appendChild(bubble);
+
+    });
+
+}
+
+
+/* ==================================
+   MEMORY GALLERY
+================================== */
+
+CONFIG.memories.forEach((memory,index) => {
+
+    const button = create(
+        'button',
+        'photo'
+    );
+
+    button.setAttribute(
+
+        'aria-label',
+
+        'Open memory: '+memory.title
+
+    );
+
+    const image = create('img');
+
+    image.alt = memory.title;
+
+    setImage(image,memory.image);
+
+    const caption = create(
+
+        'span',
+
+        'handwriting',
+
+        memory.title
+
+    );
+
+    button.append(image,caption);
+
+    button.addEventListener('click',() => {
+
+        openMemory(index);
+
+    });
+
+    $('collage').appendChild(button);
+
+});
+
+function openMemory(index) {
+
+    const memory = CONFIG.memories[index];
+
+    setImage(
+        $('viewerImage'),
+        memory.image
+    );
+
+    $('viewerTitle').textContent =
+        memory.title;
+
+    $('viewerText').textContent =
+        memory.text;
+
+    $('viewerDate').textContent =
+        memory.date;
+
+    $('viewer').showModal();
+
+}
+
+
+/* ==================================
+   RELATIONSHIP TIMELINE
+================================== */
+
+CONFIG.timeline.forEach(item => {
+
+    const row = create(
+        'div',
+        'timeline-item'
+    );
+
+    row.append(
+
+        create('small','',item.date),
+
+        create('h3','',item.title),
+
+        create('p','',item.text)
+
+    );
+
+    $('timeline').appendChild(row);
+
+});
+
+
+/* ==================================
+   LITTLE MEMORIES
+================================== */
+
+CONFIG.littleMemories.forEach(item => {
+
+    const note = create(
+        'div',
+        'memory-note'
+    );
+
+    note.append(
+
+        create(
+            'div',
+            'handwriting',
+            item.title
+        ),
+
+        create(
+            'p',
+            '',
+            item.text
+        )
+
+    );
+
+    $('littleMemories').appendChild(note);
+
+});
+
+
+/* ==================================
+   FUTURE CHECKLIST
+================================== */
+
+const selectedWishes = new Set();
+
+CONFIG.bucketList.forEach((wish,index) => {
+
+    const button = create(
+        'button',
+        'bucket-item'
+    );
+
+    const check = create(
+        'span',
+        'check'
+    );
+
+    const label = create(
+        'span',
+        '',
+        wish
+    );
+
+    button.setAttribute(
+        'aria-pressed',
+        'false'
+    );
+
+    button.append(check,label);
+
+    button.addEventListener('click',() => {
+
+        if(selectedWishes.has(index)) {
+
+            selectedWishes.delete(index);
+
+        } else {
+
+            selectedWishes.add(index);
+
+        }
+
+        const checked =
+            selectedWishes.has(index);
+
+        button.classList.toggle(
+            'selected',
+            checked
+        );
+
+        button.setAttribute(
+            'aria-pressed',
+            String(checked)
+        );
+
+        check.textContent =
+            checked?'✓':'';
+
+        $('bucketMessage').textContent =
+
+            selectedWishes.size
+
+            ? 'More memories waiting to happen.'
+
+            : 'So much left to look forward to.';
+
+    });
+
+    $('bucketList').appendChild(button);
+
+});
+
+
+/* ==================================
+   PRIVATE LETTER
+================================== */
+
+let letterOpened = false;
+
+let openingLetter = false;
+
+CONFIG.letter.forEach(message => {
+
+    $('letterBody').appendChild(
+
+        create('p','',message)
+
+    );
+
+});
+
+function openLetter() {
+
+    if(letterOpened || openingLetter) return;
+
+    openingLetter = true;
+
+    $('envelope').classList.add('opened');
+
+    document.querySelector('.seal').disabled = true;
+
+    $('letterButton').disabled = true;
+
+    setTimeout(() => {
+
+        letterOpened = true;
+
+        openingLetter = false;
+
+        $('letterPlaceholder').hidden = true;
+
+        $('letterSheet').hidden = false;
+
+        $('letterSheet').classList.add(
+            'revealed'
+        );
+
+        $('letterButton').hidden = true;
+
+        $('letterNext').hidden = false;
+
+        $('readAgain').hidden = false;
+
+        $('letterHint').textContent =
+            'A letter to keep, always.';
+
+        updateNavigation();
+
+    },reducedMotion.matches?0:1250);
+
+}
+
+
+/* ==================================
+   RESPONSIVE PAGE SYSTEM
+
+   Desktop and landscape: 10 spreads
+   Portrait fallback: 13 pages
+================================== */
+
+const spreads = [
+
+    ...document.querySelectorAll(
+        '#book > .spread'
+    )
+
+];
+
+const split = new Set([3,4,8]);
+
+const mobilePages = spreads.flatMap((_,index) => {
+
+    return split.has(index)
+
+    ? [
+
+        {
+            i:index,
+            part:0
+        },
+
+        {
+            i:index,
+            part:1
+        }
+
+    ]
+
+    : [
+
+        {
+            i:index,
+            part:0
+        }
+
+    ];
+
+});
+
+spreads.forEach((spread,index) => {
+
+    if(split.has(index)) {
+
+        spread.classList.add(
+            'split-mobile'
+        );
+
+    }
+
+});
+
+let current = 0;
+
+let part = 0;
+
+let turning = false;
+
+let activeAnimation = null;
+
+let animationGeneration = 0;
+
+function pages() {
+
+    return portraitLayout.matches
+
+        ? mobilePages
+
+        : spreads.map((_,index) => ({
+
+            i:index,
+
+            part:0
+
+        }));
+
+}
+
+function position() {
+
+    return pages().findIndex(page =>
+
+        page.i === current &&
+
+        page.part === (
+
+            portraitLayout.matches
+
+            ? part
+
+            : 0
+
+        )
+
+    );
+
+}
+
+function canContinue() {
+
+    return position() < pages().length-1
+
+        && !(current===8 && !letterOpened);
+
+}
+
+function updateNavigation() {
+
+    const pos = position();
+
+    const total = pages().length;
+
+    $('previous').disabled =
+
+        pos===0 || turning;
+
+    $('next').disabled =
+
+        !canContinue() || turning;
+
+    $('pageCount').textContent =
+
+        String(pos+1).padStart(2,'0')
+
+        + ' / ' +
+
+        String(total).padStart(2,'0');
+
+    $('progressBar').style.width =
+
+        (pos+1)/total*100+'%';
+
+    $('readAgain').style.display =
+
+        portraitLayout.matches && letterOpened
+
+        ? ''
+
+        : 'none';
+
+}
+
+function showSpread(index,sub=0) {
+
+    if(index<0 || index>=spreads.length) return;
+
+    spreads.forEach(spread => {
+
+        spread.classList.remove('active');
+
+    });
+
+    current = index;
+
+    part =
+
+        portraitLayout.matches && split.has(index)
+
+        ? sub
+
+        : 0;
+
+    const spread = spreads[current];
+
+    spread.dataset.part = part;
+
+    spread.classList.add('active');
+
+    spread.scrollTop = 0;
+
+    spread.querySelectorAll('.paper')
+    .forEach(paper => {
+
+        paper.scrollTop = 0;
+
+    });
+
+    updateNavigation();
+
+}
+
+
+/* ==================================
+   DOUBLE-SIDED PAGE SNAPSHOT
+================================== */
+
+function pageCopy(index,sub,half) {
+
+    const copy = spreads[index].cloneNode(true);
+
+    copy.classList.add(
+        'active',
+        'flip-copy'
+    );
+
+    copy.dataset.part = sub;
+
+    copy.setAttribute('inert','');
+
+    copy.setAttribute(
+        'aria-hidden',
+        'true'
+    );
+
+    Object.assign(copy.style,{
+
+        width:
+
+            portraitLayout.matches
+
+            ? '100%'
+
+            : '200%',
+
+        left:
+
+            !portraitLayout.matches &&
+            half==='right'
+
+            ? '-100%'
+
+            : '0',
+
+        right:'auto'
+
+    });
+
+    return copy;
+
+}
+
+
+/* ==================================
+   REALISTIC PAGE TURNING
+================================== */
+
+function turn(direction) {
+
+    if(turning) return;
+
+    if(
+        $('rotateScreen').classList
+        .contains('visible')
+    ) return;
+
+    if(direction>0 && !canContinue()) return;
+
+    const target =
+        pages()[position()+direction];
+
+    if(!target) return;
+
+    if(
+
+        reducedMotion.matches ||
+
+        typeof Element.prototype.animate
+        !== 'function'
+
+    ) {
+
+        showSpread(
+            target.i,
+            target.part
+        );
+
+        return;
+
+    }
+
+    turning = true;
+
+    const generation = ++animationGeneration;
+
+    updateNavigation();
+
+    const old = {
+
+        i:current,
+
+        part:part
+
+    };
+
+    const small =
+        portraitLayout.matches;
+
+    const layer = create(
+        'div',
+        'flip-layer'
+    );
+
+    const leaf = create(
+
+        'div',
+
+        'flip-leaf ' +
+
+        (direction>0
+            ? 'forward'
+            : 'backward')
+
+    );
+
+    const front = create(
+        'div',
+        'flip-face'
+    );
+
+    const back = create(
+        'div',
+        'flip-face back'
+    );
+
+    front.append(
+
+        pageCopy(
+
+            old.i,
+
+            old.part,
+
+            direction>0
+            ? 'right'
+            : 'left'
+
+        )
+
+    );
+
+    back.append(
+
+        pageCopy(
+
+            target.i,
+
+            target.part,
+
+            direction>0
+            ? 'left'
+            : 'right'
+
+        )
+
+    );
+
+    front.append(
+        create('div','flip-shade')
+    );
+
+    back.append(
+        create('div','flip-shade')
+    );
+
+    if(!small) {
+
+        const still = create(
+            'div',
+            'flip-still'
+        );
+
+        still.style.left =
+
+            direction>0
+
+            ? '0'
+
+            : '50%';
+
+        still.append(
+
+            pageCopy(
+
+                old.i,
+
+                old.part,
+
+                direction>0
+                ? 'left'
+                : 'right'
+
+            )
+
+        );
+
+        layer.append(still);
+
+    }
+
+    leaf.append(front,back);
+
+    layer.append(leaf);
+
+    showSpread(
+        target.i,
+        target.part
+    );
+
+    $('book').appendChild(layer);
+
+    const angle =
+        direction>0 ? -180 : 180;
+
+    activeAnimation = leaf.animate(
+
+        [
+
+            {
+                transform:'rotateY(0deg)'
+            },
+
+            {
+                transform:
+                    'rotateY('+angle+'deg)'
+            }
+
+        ],
+
+        {
+
+            duration: small?720:850,
+
+            easing:
+                'cubic-bezier(.45,.05,.25,1)',
+
+            fill:'forwards'
+
+        }
+
+    );
+
+    activeAnimation.finished
+
+    .catch(()=>{})
+
+    .finally(()=>{
+
+        layer.remove();
+
+        if(generation!==animationGeneration)
+            return;
+
+        turning = false;
+
+        activeAnimation = null;
+
+        updateNavigation();
+
+    });
+
+}
+
+
+/* ==================================
+   RESTART
+================================== */
+
+function restart() {
+
+    if(turning) return;
+
+    showSpread(0);
+
+}
+
+
+/* ==================================
+   PRESERVE PAGE ON ORIENTATION CHANGE
+================================== */
+
+function responsiveChange() {
+
+    animationGeneration++;
+
+    if(activeAnimation) {
+
+        activeAnimation.cancel();
+
+    }
+
+    document.querySelectorAll('.flip-layer')
+    .forEach(layer => layer.remove());
+
+    activeAnimation = null;
+
+    turning = false;
+
+    const oldChapter = current;
+
+    const oldPart = part;
+
+    showSpread(
+        oldChapter,
+        portraitLayout.matches
+        ? oldPart
+        : 0
+    );
+
+    updateOrientation();
+
+}
+
+portraitLayout.addEventListener(
+
+    'change',
+
+    responsiveChange
+
+);
+
+
+/* ==================================
+   SWIPE NAVIGATION
+================================== */
+
+let touch = null;
+
+$('book').addEventListener(
+
+    'touchstart',
+
+    event => {
+
+        if(
+
+            event.touches.length!==1 ||
+
+            event.target.closest('button')
+
+        ) {
+
+            touch = null;
+
+            return;
+
+        }
+
+        touch = {
+
+            x:event.touches[0].clientX,
+
+            y:event.touches[0].clientY
+
+        };
+
+    },
+
+    {passive:true}
+
+);
+
+$('book').addEventListener(
+
+    'touchcancel',
+
+    ()=>touch=null,
+
+    {passive:true}
+
+);
+
+$('book').addEventListener(
+
+    'touchend',
+
+    event => {
+
+        if(!touch || turning) {
+
+            touch = null;
+
+            return;
+
+        }
+
+        const dx =
+
+            event.changedTouches[0].clientX
+
+            - touch.x;
+
+        const dy =
+
+            event.changedTouches[0].clientY
+
+            - touch.y;
+
+        touch = null;
+
+        if(
+
+            Math.abs(dx)>55 &&
+
+            Math.abs(dx)>Math.abs(dy)*1.4
+
+        ) {
+
+            turn(dx<0?1:-1);
+
+        }
+
+    },
+
+    {passive:true}
+
+);
+
+
+/* ==================================
+   KEYBOARD NAVIGATION
+================================== */
+
+document.addEventListener(
+
+    'keydown',
+
+    event => {
+
+        if($('viewer').open) return;
+
+        if(event.key==='ArrowRight') {
+
+            event.preventDefault();
+
+            turn(1);
+
+        }
+
+        if(event.key==='ArrowLeft') {
+
+            event.preventDefault();
+
+            turn(-1);
+
+        }
+
+    }
+
+);
+
+
+/* ==================================
+   ORIGINAL INSTRUMENTAL MUSIC
+================================== */
+
+let audio = null;
+
+let master = null;
+
+let playing = false;
+
+let timer = null;
+
+let noteIndex = 0;
+
+let starting = false;
+
+const melody = [
+
+    60,64,67,72,67,64,
+
+    57,60,64,69,64,60,
+
+    53,57,60,65,60,57,
+
+    55,59,62,67,62,59
+
+];
+
+function playNote() {
+
+    if(!playing || !audio) return;
+
+    const time = audio.currentTime;
+
+    const oscillator =
+        audio.createOscillator();
+
+    const gain =
+        audio.createGain();
+
+    const note =
+
+        melody[noteIndex%melody.length];
+
+    oscillator.type = 'sine';
+
+    oscillator.frequency.value =
+
+        440*Math.pow(2,(note-69)/12);
+
+    gain.gain.setValueAtTime(
+        .001,
+        time
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .12,
+        time+.07
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        time+2.5
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(master);
+
+    oscillator.start(time);
+
+    oscillator.stop(time+2.6);
+
+    noteIndex++;
+
+}
+
+async function toggleMusic() {
+
+    if(starting) return;
+
+    if(playing) {
+
+        playing = false;
+
+        clearInterval(timer);
+
+        master.gain.setTargetAtTime(
+
+            .001,
+
+            audio.currentTime,
+
+            .2
+
+        );
+
+        $('music').textContent = '♫';
+
+        $('music').setAttribute(
+            'aria-pressed',
+            'false'
+        );
+
+        return;
+
+    }
+
+    starting = true;
+
+    try {
+
+        if(!audio) {
+
+            const AudioClass =
+
+                window.AudioContext ||
+
+                window.webkitAudioContext;
+
+            if(!AudioClass) {
+
+                throw new Error(
+                    'Audio is unavailable'
+                );
+
+            }
+
+            audio = new AudioClass();
+
+            master = audio.createGain();
+
+            master.gain.value = .3;
+
+            master.connect(
+                audio.destination
+            );
+
+        }
+
+        await audio.resume();
+
+        master.gain.setTargetAtTime(
+
+            .3,
+
+            audio.currentTime,
+
+            .2
+
+        );
+
+        playing = true;
+
+        $('music').textContent = 'Ⅱ';
+
+        $('music').setAttribute(
+            'aria-pressed',
+            'true'
+        );
+
+        playNote();
+
+        timer = setInterval(
+            playNote,
+            580
+        );
+
+    } catch(error) {
+
+        playing = false;
+
+        $('music').textContent = '♫';
+
+        $('music').setAttribute(
+            'aria-pressed',
+            'false'
+        );
+
+    } finally {
+
+        starting = false;
+
+    }
+
+}
+
+
+/* ==================================
+   INITIALIZE WEBSITE
+================================== */
+
+showSpread(0);
+
+updateOrientation();
+
+</script>
+
+</body>
+</html>
